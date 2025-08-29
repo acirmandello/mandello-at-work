@@ -1,0 +1,726 @@
+/* Frappe UI Design System */
+/* Gosto do Frappe UI e por isso decidi pegar o design system dele e adaptar para o meu site. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Todas a variáveis de cores que serão chamadas nas classes posteriores */
+:root {
+	/* Primary Colors */
+	--primary-50: #f0f9ff;
+	--primary-100: #e0f2fe;
+	--primary-200: #bae6fd;
+	--primary-300: #7dd3fc;
+	--primary-400: #38bdf8;
+	--primary-500: #0ea5e9;
+	--primary-600: #0284c7;
+	--primary-700: #0369a1;
+	--primary-800: #075985;
+	--primary-900: #0c4a6e;
+	
+	/* Gray Colors */
+	--gray-50: #f9fafb;
+	--gray-100: #f3f4f6;
+	--gray-200: #e5e7eb;
+	--gray-300: #d1d5db;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-600: #4b5563;
+	--gray-700: #374151;
+	--gray-800: #1f2937;
+	--gray-900: #111827;
+	
+	/* Semantic Colors */
+	--success-50: #f0fdf4;
+	--success-500: #22c55e;
+	--success-600: #16a34a;
+	
+	--warning-50: #fffbeb;
+	--warning-500: #f59e0b;
+	--warning-600: #d97706;
+	
+	--error-50: #fef2f2;
+	--error-500: #ef4444;
+	--error-600: #dc2626;
+	
+	/* Spacing */
+	--spacing-xs: 0.25rem;
+	--spacing-sm: 0.5rem;
+	--spacing-md: 1rem;
+	--spacing-lg: 1.5rem;
+	--spacing-xl: 2rem;
+	--spacing-2xl: 3rem;
+	--spacing-3xl: 4rem;
+	
+	/* Border Radius */
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 1rem;
+	
+	/* Shadows */
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Reset and Base Styles */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.6;
+	color: var(--gray-800);
+	background-color: var(--gray-50);
+}
+
+/* Tipografia */
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 600;
+	line-height: 1.25;
+	margin-bottom: var(--spacing-md);
+}
+
+/* Tamanhos de fonte para os títulos */
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+/* Tamanhos de fonte para o texto */
+p {
+	margin-bottom: var(--spacing-md);
+	color: var(--gray-600);
+}
+
+/* Container para centralizar o conteúdo */
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 var(--spacing-lg);
+}
+
+/* Barra de navegação */
+.navbar {
+	background: white;
+	box-shadow: var(--shadow-sm);
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	backdrop-filter: blur(10px);
+	background: rgba(255, 255, 255, 0.95);
+}
+
+/* Container para centralizar o conteúdo da barra de navegação */
+.navbar-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 var(--spacing-lg);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 4rem;
+}
+
+/* Container para o logo e marca da empresa fictícia Mandello at Work */
+.navbar-brand {
+	display: flex;
+	align-items: center;
+}
+
+.navbar-brand h1 {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--primary-600);
+}
+
+/* Logo da empresa fictícia Mandello at Work */
+.navbar-logo {
+	height: 3.5rem;
+	width: auto;
+	max-width: 200px;
+	object-fit: contain;
+}
+
+/* Menu de navegação principal */
+.navbar-menu {
+	display: flex;
+	gap: var(--spacing-lg);
+}
+
+/* Links do menu de navegação principal */
+.nav-link {
+	text-decoration: none;
+	color: var(--gray-600);
+	font-weight: 500;
+	transition: color 0.2s ease;
+	padding: var(--spacing-sm) var(--spacing-md);
+	border-radius: var(--radius-md);
+}
+
+/* Estilo para o hover dos links do menu de navegação principal */
+.nav-link:hover {
+	color: var(--primary-600);
+	background: var(--primary-50);
+}
+
+/* Botão de menu para o responsivo */
+.navbar-toggle {
+	display: none;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: var(--spacing-sm);
+	border-radius: var(--radius-md);
+}
+
+/* Estilo para o hover do botão de menu para o responsivo */
+.navbar-toggle:hover {
+	background: var(--gray-100);
+}
+
+/* Seção principal de boas-vindas e apresentação */
+.hero {
+	padding: 8rem 0 4rem;
+	background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+	text-align: center;
+}
+
+/* Container para centralizar o conteúdo da seção principal de boas-vindas e apresentação */
+.hero-container {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 0 var(--spacing-lg);
+}
+
+/* Título principal da seção principal de boas-vindas e apresentação */
+.hero-title {
+	font-size: 3.5rem;
+	font-weight: 700;
+	color: var(--gray-900);
+	margin-bottom: var(--spacing-lg);
+}
+
+/* Subtítulo da seção principal de boas-vindas e apresentação */
+.hero-subtitle {
+	font-size: 1.25rem;
+	color: var(--gray-600);
+	margin-bottom: var(--spacing-md);
+}
+
+/* Texto adicional da seção principal de boas-vindas e apresentação */
+.hero-text {
+	font-size: 1.125rem;
+	color: var(--gray-500);
+	margin-bottom: var(--spacing-xl);
+}
+
+/* Botões de ação principal da seção principal de boas-vindas e apresentação */
+.hero-actions {
+	margin-top: var(--spacing-xl);
+}
+
+/* Botões */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--spacing-md) var(--spacing-lg);
+	border-radius: var(--radius-lg);
+	font-weight: 500;
+	text-decoration: none;
+	border: none;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-size: 1rem;
+	gap: var(--spacing-sm);
+}
+
+/* Botão primário */
+.btn-primary {
+	background: var(--primary-600);
+	color: white;
+}
+
+/* Estilo para o hover do botão primário */
+.btn-primary:hover {
+	background: var(--primary-700);
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-lg);
+}
+
+/* Contorno do botão primário */
+.btn-outline {
+	background: transparent;
+	color: var(--primary-600);
+	border: 2px solid var(--primary-600);
+}
+
+/* Estilo para o hover do contorno do botão primário */
+.btn-outline:hover {
+	background: var(--primary-600);
+	color: white;
+	transform: translateY(-1px);
+}
+
+/* Botão para acessar a seção de ferramentas web */
+.tool-card .btn {
+	margin-top: auto;
+}
+
+/* Seções */
+.section {
+	padding: var(--spacing-3xl) 0;
+}
+
+/* Seção alternativa */
+.section-alt {
+	background: white;
+}
+
+/* Cabeçalho da seção */
+.section-header {
+	text-align: center;
+	margin-bottom: var(--spacing-3xl);
+}
+
+/* Título da seção */
+.section-title {
+	font-size: 2.5rem;
+	color: var(--gray-900);
+	margin-bottom: var(--spacing-md);
+}
+
+/* Subtítulo da seção */
+.section-subtitle {
+	font-size: 1.125rem;
+	color: var(--gray-600);
+	max-width: 600px;
+	margin: 0 auto;
+}
+
+/* Grids de cards */
+.card-grid {
+	display: grid;
+	gap: var(--spacing-2xl);
+}
+
+/* Frame de conteúdo no estilo card */
+.card {
+	background: white;
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	box-shadow: var(--shadow-lg);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Estilo para o hover do frame de conteúdo no estilo card */
+.card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-xl);
+}
+
+/* Configurações de imagem para conteúdo no estilo card */
+.card-image {
+	height: 300px;
+	overflow: hidden;
+}
+
+/* Imagem do frame de conteúdo no estilo card */
+.card-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Conteúdo do frame de conteúdo no estilo card */
+.card-content {
+	padding: var(--spacing-xl);
+}
+
+/* Utilizado para exibir imagem e texto lado a lado */
+.card-content-horizontal {
+	display: flex;
+	align-items: stretch;
+	min-height: 300px;
+	padding: 0;
+}
+
+/* Configurações da imagem do conteúdo horizontal do frame de conteúdo no estilo card */
+.card-content-horizontal .card-image {
+	flex: 1;
+	height: auto;
+	overflow: hidden;
+}
+
+/* Configurações do texto do conteúdo horizontal do frame de conteúdo no estilo card */
+.card-content-horizontal .card-text {
+	flex: 2;
+	padding: var(--spacing-xl);
+}
+
+/* Título do frame de conteúdo no estilo card */
+.card-title {
+	font-size: 2rem;
+	color: var(--gray-900);
+	margin-bottom: var(--spacing-md);
+}
+
+/* Grid de conteúdo */
+.content-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: var(--spacing-xl);
+}
+
+/* Item do grid de conteúdo */
+.content-item {
+	text-align: center;
+	padding: var(--spacing-xl);
+}
+
+/* Wrapper do ícone do item do grid de conteúdo */
+.icon-wrapper {
+	width: 4rem;
+	height: 4rem;
+	background: var(--primary-100);
+	border-radius: var(--radius-xl);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto var(--spacing-lg);
+}
+
+/* Ícone do item do grid de conteúdo */
+.icon-wrapper .material-icons {
+	font-size: 2rem;
+	color: var(--primary-600);
+}
+
+/* Título do item do grid de conteúdo */
+.content-item h3 {
+	color: var(--gray-900);
+	margin-bottom: var(--spacing-md);
+}
+
+/* Grid de ferramentas */
+.tools-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--spacing-xl);
+}
+
+/* Frame de ferramenta */
+.tool-card {
+	background: white;
+	padding: var(--spacing-xl);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-md);
+	text-align: center;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+/* Estilo para o hover do frame de ferramenta */
+.tool-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-lg);
+}
+
+/* Ícone do frame de ferramenta */
+.tool-icon {
+	width: 4rem;
+	height: 4rem;
+	background: var(--primary-100);
+	border-radius: var(--radius-xl);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto var(--spacing-lg);
+}
+
+/* Ícone do frame de ferramenta, utilizando ícone do material design */
+.tool-icon .material-icons {
+	font-size: 2rem;
+	color: var(--primary-600);
+}
+
+/* Título do frame de ferramenta */
+.tool-card h3 {
+	color: var(--gray-900);
+	margin-bottom: var(--spacing-md);
+}
+
+/* Texto do frame de ferramenta */
+.tool-card p {
+	margin-bottom: var(--spacing-lg);
+	flex-grow: 1;
+}
+
+/* Grid de contato */
+.contact-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--spacing-3xl);
+	align-items: start;
+}
+
+/* Formulário de contato */
+.form-group {
+	margin-bottom: var(--spacing-lg);
+}
+
+/* Label do formulário de contato */
+.form-group label {
+	display: block;
+	margin-bottom: var(--spacing-sm);
+	font-weight: 500;
+	color: var(--gray-700);
+}
+
+/* Campo do formulário de contato */
+.form-control {
+	width: 100%;
+	padding: var(--spacing-md);
+	border: 2px solid var(--gray-200);
+	border-radius: var(--radius-lg);
+	font-size: 1rem;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	background: white;
+}
+
+/* Estilo para o focus do campo do formulário de contato */
+.form-control:focus {
+	outline: none;
+	border-color: var(--primary-500);
+	box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Estilo para o campo do formulário de contato em erro */
+.form-control.error {
+	border-color: var(--error-500);
+}
+
+/* Item do grid de contato */
+.contact-item {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--spacing-lg);
+	margin-bottom: var(--spacing-xl);
+}
+
+/* Ícone do item do grid de contato */
+.contact-icon {
+	width: 3rem;
+	height: 3rem;
+	background: var(--primary-100);
+	border-radius: var(--radius-lg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+/* Ícone do item do grid de contato, utilizando ícone do material design */
+.contact-icon .material-icons {	
+	color: var(--primary-600);
+}
+
+/* Título do item do grid de contato */
+.contact-details h3 {
+	margin-bottom: var(--spacing-sm);
+	color: var(--gray-900);
+}
+
+/* Link do item do grid de contato */
+.contact-details a {
+	color: var(--primary-600);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+/* Estilo para o hover do link do item do grid de contato */
+.contact-details a:hover {
+	text-decoration: underline;
+}
+
+/* Grid de links sociais */
+.social-links {
+	display: flex;
+	gap: var(--spacing-md);
+	margin-top: var(--spacing-sm);
+}
+
+/* Link do grid de links sociais */
+.social-link {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	padding: var(--spacing-sm) var(--spacing-md);
+	background: var(--gray-100);
+	border-radius: var(--radius-lg);
+	color: var(--gray-700);
+	text-decoration: none;
+	transition: all 0.2s ease;
+}
+
+/* Estilo para o hover do link do grid de links sociais */
+.social-link:hover {
+	background: var(--primary-100);
+	color: var(--primary-600);
+	transform: translateY(-1px);
+}
+
+/* Footer */
+.footer {
+	background: var(--gray-900);
+	color: var(--gray-300);
+	padding: var(--spacing-2xl) 0;
+	text-align: center;
+}
+
+/* Texto do footer */
+.footer-content p {
+	margin: 0;
+	color: var(--gray-400);
+}
+
+/* Messages */
+.message {
+	position: fixed;
+	top: var(--spacing-lg);
+	right: var(--spacing-lg);
+	padding: var(--spacing-lg);
+	border-radius: var(--radius-lg);
+	color: white;
+	font-weight: 500;
+	z-index: 1001;
+	max-width: 300px;
+	box-shadow: var(--shadow-lg);
+	animation: slideIn 0.3s ease;
+}
+
+/* Estilo para o sucesso do message */
+.message.success {
+	background: var(--success-500);
+}
+
+/* Estilo para o erro do message */
+.message.error {
+	background: var(--error-500);
+}
+
+@keyframes slideIn {
+	from {
+		transform: translateX(100%);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	/* Estilo para o menu da navbar em dispositivos móveis */
+	.navbar-menu {
+		display: none;
+	}
+	
+	/* Estilo para o botão de menu da navbar em dispositivos móveis */
+	.navbar-toggle {
+		display: block;
+	}
+	
+	/* Estilo para o logo da navbar em dispositivos móveis */
+	.navbar-logo {
+		height: 2rem;
+		max-width: 150px;
+	}
+	
+	/* Estilo para o título da seção principal de boas-vindas e apresentação em dispositivos móveis */
+	.hero-title {
+		font-size: 2.5rem;
+	}
+	
+	/* Estilo para o grid de contato em dispositivos móveis */
+	.contact-grid {
+		grid-template-columns: 1fr;
+		gap: var(--spacing-xl);
+	}
+	
+	/* Estilo para o grid de ferramentas em dispositivos móveis */
+	.tools-grid {
+		grid-template-columns: 1fr;
+	}
+	
+	/* Estilo para o grid de conteúdo em dispositivos móveis */
+	.content-grid {
+		grid-template-columns: 1fr;
+	}
+	
+	/* Estilo para o container em dispositivos móveis */
+	.container {
+		padding: 0 var(--spacing-md);
+	}
+}
+
+@media (max-width: 480px) {
+	/* Estilo para o logo da navbar em dispositivos móveis */
+	.navbar-logo {
+		height: 1.75rem;
+		max-width: 120px;
+	}
+	
+	/* Estilo para o título da seção principal de boas-vindas e apresentação em dispositivos móveis */
+	.hero-title {
+		font-size: 2rem;
+	}
+	
+	/* Estilo para o título da seção em dispositivos móveis */
+	.section-title {
+		font-size: 2rem;
+	}
+	
+	/* Estilo para o conteúdo do frame de conteúdo no estilo card em dispositivos móveis */
+	.card-content {
+		padding: var(--spacing-lg);
+	}
+	
+	/* Estilo para o conteúdo horizontal do frame de conteúdo no estilo card em dispositivos móveis */
+	.card-content-horizontal {
+		flex-direction: column;
+	}
+	
+	/* Estilo para a imagem do conteúdo horizontal do frame de conteúdo no estilo card em dispositivos móveis */
+	.card-content-horizontal .card-image {
+		flex: none;
+		height: 200px;
+	}
+	
+	/* Estilo para o texto do conteúdo horizontal do frame de conteúdo no estilo card em dispositivos móveis */
+	.card-content-horizontal .card-text {
+		flex: none;
+	}
+	
+	/* Estilo para o frame de ferramenta em dispositivos móveis */
+	.tool-card {
+		padding: var(--spacing-lg);
+	}
+}
